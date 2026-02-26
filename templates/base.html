@@ -1,0 +1,26 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} My Portfolio {% endblock%}</title>  <!-- each page can set its own browser tab title-->
+    <link rel="stylesheet" href="{% static "css/main.css" %}">
+</head>
+<body>
+
+    {% include "partials/navbar.html" %}   <!--This where the nvabar codes or html goes to(Remains unchanged)-->
+
+    <main class ="container">
+        {% block content %}    <!--This is where other apps or pages will go too dynamically-->
+        {% endblock %}
+    </main>
+
+    {% include "partials/footer.html" %} <!--This is for the footer(also unchanged)-->
+
+    <script src="{% static "js/main.js" %}"></script> <!--This allows javascript to the pages-->
+    {% block extra_js %} {% endblock %} <!-- if one specific page needs extra JavaScript, it goes here instead of loading it globally-->
+    
+</body>
+</html>
